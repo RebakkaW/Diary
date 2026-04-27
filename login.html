@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="format.css">
+    <title>Login - Your Diary</title>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h1>Login</h1>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Benutzername:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Passwort:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="login-btn">Anmelden</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Allowed credentials
+        const allowedCredentials = [
+            { username: "bekks", password: "croco" },
+            { username: "eli", password: "fischi" }
+        ];
+
+        // Handle login
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            
+            const isValid = allowedCredentials.some(
+                cred => cred.username === username && cred.password === password
+            );
+            
+            if (isValid) {
+                alert("Login erfolgreich! Willkommen, " + username);
+                window.location.href = "startseite.html";
+            } else {
+                alert("Ungültige Benutzername oder Passwort!");
+                document.getElementById("username").value = "";
+                document.getElementById("password").value = "";
+            }
+        });
+    </script>
+</body>
+</html>
